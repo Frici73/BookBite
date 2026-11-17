@@ -1,0 +1,59 @@
+h1 {
+    text-align: center;
+}
+
+#search {
+    width: 50%;
+    margin: 0 auto;
+}
+
+menu {
+    display: flex;
+    position: fixed;
+    top: 90%;
+    left: 0;
+    width: 100%;
+    justify-content: space-evenly;
+}   
+
+a {
+    color: var(--ivory);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#findArts {
+    width: 50%;
+    margin: 0 auto;
+    margin-top: 10px;
+    border: var(--gold) 1px solid;
+    padding: 0.5em;
+}
+
+.find {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    gap: 15px;
+    border: var(--aged-wood) 1px solid;
+}
+
+.find img {
+    border: none;
+    max-height: 100px;
+    margin: auto;
+    margin-left: 5px;
+}
+
+.find div {
+    margin-right: 5px;
+}
+
+.find h3 {
+    text-align: center;
+}
+
+.find p {
+    color: var(--ivory);
+    text-align: justify;
+}

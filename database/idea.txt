@@ -1,0 +1,102 @@
+GENRES 
+    id INT PRIMARY KEY
+    name VARCHAR(30) {
+        romance
+        fantasy
+        sci-fi
+        mystery
+        thriller
+        horror
+        historical fiction
+        action
+        adventure
+        literary fiction
+        comedy
+
+        parody
+        memoir
+        biography
+        self-help
+        history
+        true crime
+        science & technology
+
+        lyrik
+        narrative
+        epic
+        elegy
+        ode
+        satire
+        dramatic monologue
+        sonnet
+        haiku
+        ballad
+        free verse
+        blank verse 
+        villanelle
+        limerick
+    }
+
+USER
+    id - INT PRIMARY KEY
+    email - VARCHAR(100) UNIQUE
+    name - VARCHAR(30)
+    password - VARCHAR(255) / hash
+    img - MEDIUMBLOB
+    date - DATE
+
+ART 
+    id - INT PRIMARY KEY
+    title - VARCHAR(60)
+    preview - TEXT
+    audience - ENUM(
+        children's book // under 12
+        middle grade // 8-12
+        young adult // 12-18
+        adult // 18+
+    )
+    type - ENUM(
+        book
+        poem cycle
+    )
+    creator - USER#id
+
+BOOK_CHAPTERS_AND_POEMS
+    id - INT PRIMARY KEY
+    title - VARCHAR(60)
+    content - MEDIUMTEXT
+    serial_number - SMALLINT UNIQUE
+    book - ART#id
+
+COMIC
+    id - INT PRIMARY KEY
+    title - VARCHAR(60)
+    preview - TEXT
+    audience - ENUM(
+        children's book // under 12
+        middle grade // 8-12
+        young adult // 12-18
+        adult // 18+
+    )
+
+COMIC_CHAPTERS
+    id - INT PRIMARY KEY
+    title - VARCHAR(60)
+    serial_number - SMALLINT UNIQUE
+    comic - COMIC#id
+
+COMIC_PAGES
+    id - INT PRIMARY KEY
+    serial_number - SMALLINT UNIQUE
+    comic_chapter - COMIC_CHAPTERS#id
+    page - MEDIUMBLOB
+
+GENRE_SET_COMIC
+    id INT PRIMARY KEY
+    genre - GENRE#id
+    comic - COMIC#id 
+
+GENRE_SET_ART
+    id INT PRIMARY KEY 
+    genre - GENRE#id
+    art - ART#id
