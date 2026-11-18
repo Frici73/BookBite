@@ -1,34 +1,35 @@
 romance
-        fantasy
-        sci-fi
-        mystery
-        thriller
-        horror
-        historical fiction
-        action
-        adventure
-        literary fiction
-        comedy
+fantasy
+sci-fi
+mystery
+thriller
+horror
+historical fiction
+action
+adventure
+literary fiction
+comedy
+slice of life
 
-        parody
-        memoir
-        biography
-        self-help
-        history
-        true crime
-        science & technology
+parody
+memoir
+biography
+self-help
+history
+true crime
+science & technology
 
-        lyre
-        narrative
-        epic
-        elegy
-        ode
-        satire
-        dramatic monologue
-        sonnet
-        haiku
-        ballad
-        free verse
-        blank verse 
-        villanelle
-        limerick
+lyre
+narrative
+epic
+elegy
+ode
+satire
+dramatic monologue
+sonnet
+haiku
+ballad
+free verse
+blank verse 
+villanelle
+limerick

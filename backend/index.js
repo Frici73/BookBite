@@ -5,6 +5,10 @@ const app = express()
 app.use(express.static("public"))
 app.use("/api", routes)
 
+app.get("/", (req, res)=> {
+    res.sendFile(__dirname + "/public/index.html")
+})
+
 app.listen(3000, ()=>{
     console.log("Indult: http://localhost:3000")
 })
