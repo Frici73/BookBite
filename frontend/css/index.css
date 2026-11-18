@@ -18,8 +18,9 @@ menu {
 
 a {
     color: var(--ivory);
-    text-decoration: none;
+    text-decoration: underline 1px var(--ivory);
     cursor: pointer;
+    text-shadow: 0.3px 0.3px 0.5px var(--paper);
 }
 
 #findArts {
