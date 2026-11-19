@@ -6,6 +6,12 @@ CREATE TABLE GENRES(
     genreName VARCHAR(30)
 );
 
+CREATE TABLE LANGUAGES(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    languageName VARCHAR(30),
+    languageCode CHAR(2) UNIQUE NOT NULL
+);
+
 CREATE TABLE USERS(
     id INT PRIMARY KEY AUTO_INCREMENT,
     email VARCHAR(100) UNIQUE,
@@ -19,69 +25,15 @@ CREATE TABLE ART(
     id INT PRIMARY KEY AUTO_INCREMENT,
     title VARCHAR(60),
     preview TEXT,
-    audience ENUM('children book', 'middle grade', 'young adult', 'adult'),
-    bookType ENUM('book', 'poem cycle'),
-    creator int,
+    audience ENUM('children_book', 'middle_grade', 'young_adult', 'adult'),
+    bookType ENUM('book', 'poem_cycle', 'comic'),
+    creator INT,
         CONSTRAINT fk_User
         FOREIGN KEY (creator)
         REFERENCES USERS(id)
 );
 
-CREATE TABLE BOOK_CHAPTERS_AND_POEMS(
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    title VARCHAR(60),
-    content MEDIUMTEXT,
-    serialNumber SMALLINT UNIQUE,
-    book int,
-        CONSTRAINT fk_art
-        FOREIGN KEY (book)
-        REFERENCES ART(id)
-);
-
-CREATE TABLE COMIC(
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    title VARCHAR(60),
-    serialNumber SMALLINT UNIQUE,
-    preview TEXT,
-    audience ENUM('children book', 'middle grade', 'young adult', 'adult'),
-    creator int,
-        CONSTRAINT fk_User
-        FOREIGN KEY (creator)
-        REFERENCES USERS(id)
-);
-
-CREATE TABLE COMIC_CHAPTERS(
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    title VARCHAR(60),
-    serialNumber SMALLINT UNIQUE,
-    comic int,
-        CONSTRAINT fk_comic
-        FOREIGN KEY (comic)
-        REFERENCES COMIC(id)
-);
-
-CREATE TABLE COMIC_PAGES(
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    serialNumber SMALLINT UNIQUE,
-    comicChapter INT,
-        CONSTRAINT fk_comic_chapters
-        FOREIGN KEY (comicChapter)
-        REFERENCES COMIC_CHAPTERS(id)
-);
-
-CREATE TABLE GENRE_SET_COMIC(
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    genre INT,
-        CONSTRAINT fk_genre
-        FOREIGN KEY (genre)
-        REFERENCES GENRES(id),
-    comic INT,
-        CONSTRAINT fk_comic
-        FOREIGN KEY (comic)
-        REFERENCES COMIC(id)
-);
-
-CREATE TABLE GENRE_SET_ART(
+CREATE TABLE SET_GENRE(
     id INT PRIMARY KEY AUTO_INCREMENT,
     genre INT,
         CONSTRAINT fk_genre
@@ -91,4 +43,46 @@ CREATE TABLE GENRE_SET_ART(
         CONSTRAINT fk_art
         FOREIGN KEY (art)
         REFERENCES ART(id)
+);
+
+CREATE TABLE ART_TRANSLATIONS(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    art INT NOT NULL,
+    languageID INT NOT NULL,
+    title VARCHAR(60) NOT NULL,
+    preview TEXT,
+    isOriginal BOOLEAN DEFAULT FALSE,
+
+    CONSTRAINT fk_translation_art
+        FOREIGN KEY (art)
+        REFERENCES ART(id),
+
+    CONSTRAINT fk_translation_language
+        FOREIGN KEY (languageID)
+        REFERENCES LANGUAGES(id),
+
+    UNIQUE (art, languageID)
+);
+
+CREATE TABLE CHAPTERS(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(60),
+    serialNumber SMALLINT,
+    translation INT NOT NULL,
+
+    CONSTRAINT fk_chapter_translation
+        FOREIGN KEY (translation)
+        REFERENCES ART_TRANSLATIONS(id)
+);
+
+CREATE TABLE PAGE(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    content MEDIUMBLOB,
+    contentType ENUM('img', 'text'),
+    serialNumber SMALLINT,
+    chapter INT,
+
+    CONSTRAINT fk_page_chapter
+        FOREIGN KEY (chapter)
+        REFERENCES CHAPTERS(id)
 );
