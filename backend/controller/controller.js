@@ -1,5 +1,6 @@
 const model = require("../model/model")
 
+/*
 exports.titleSearcherWithType = async(req, res) => {
     const title = req.params.title
     const type = req.params.type
@@ -10,3 +11,4 @@ exports.titleSearcher = async(req, res) => {
     const title = req.params.title
     res.json(await model.titleSearch(title, ""))
 }
+*/

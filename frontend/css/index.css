@@ -1,4 +1,4 @@
-h1 {
+h1, h2 {
     text-align: center;
 }
 
@@ -13,7 +13,9 @@ menu {
     top: 90%;
     left: 0;
     width: 100%;
+    height: 10%;
     justify-content: space-evenly;
+    background-color: var(--walnut);
 }   
 
 a {
@@ -23,38 +25,19 @@ a {
     text-shadow: 0.3px 0.3px 0.5px var(--paper);
 }
 
-#findArts {
-    width: 50%;
-    margin: 0 auto;
-    margin-top: 10px;
-    border: var(--gold) 1px solid;
-    padding: 0.5em;
-}
-
-.find {
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    gap: 15px;
-    border: var(--aged-wood) 1px solid;
-}
-
-.find img {
-    border: none;
-    max-height: 100px;
-    margin: auto;
-    margin-left: 5px;
-}
-
-.find div {
-    margin-right: 5px;
-}
-
-.find h3 {
-    text-align: center;
-}
-
-.find p {
+#about p {
     color: var(--ivory);
-    text-align: justify;
+    padding: 0 2rem;
+    width: 50%;
+    margin: auto;
+}
+
+#about h1 {
+    margin-top: 2rem;
+}
+
+#about li {
+    width: 50%;
+    margin: 1px auto;
+    color: var(--ivory);
 }

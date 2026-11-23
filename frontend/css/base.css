@@ -21,7 +21,7 @@ h1, h2, h3 {
     color: var(--ivory);
 }
 
-/*search*/
+/* search */
 #search {
     background-clip: border-box;
     border: 1px solid var(--walnut);
@@ -60,4 +60,42 @@ h1, h2, h3 {
 
 #search button:hover {
     background-color: var(--ivory);
+}
+
+/* find */
+#findArts {
+    width: 50%;
+    margin: 0 auto;
+    margin-top: 10px;
+    border: var(--gold) 1px solid;
+    padding: 0.5em;
+    z-index: 1;
+}
+
+.find {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    gap: 15px;
+    border: var(--aged-wood) 1px solid;
+}
+
+.find img {
+    border: none;
+    max-height: 100px;
+    margin: auto;
+    margin-left: 5px;
+}
+
+.find div {
+    margin-right: 5px;
+}
+
+.find h3 {
+    text-align: center;
+}
+
+.find p {
+    color: var(--ivory);
+    text-align: justify;
 }

@@ -18,13 +18,15 @@ CREATE TABLE USERS(
     userName VARCHAR(50),
     passwordHash VARCHAR(255),
     img MEDIUMBLOB,
-    birth DATE
+    birth DATE,
+    primLang INT,
+        CONSTRAINT fk_lang 
+        FOREIGN KEY (primLang)
+        REFERENCES LANGUAGES(id)
 );
 
 CREATE TABLE ART(
     id INT PRIMARY KEY AUTO_INCREMENT,
-    title VARCHAR(60),
-    preview TEXT,
     audience ENUM('children_book', 'middle_grade', 'young_adult', 'adult'),
     bookType ENUM('book', 'poem_cycle', 'comic'),
     creator INT,
@@ -42,7 +44,8 @@ CREATE TABLE SET_GENRE(
     art INT,
         CONSTRAINT fk_art
         FOREIGN KEY (art)
-        REFERENCES ART(id)
+        REFERENCES ART(id),
+    UNIQUE (genre, art) -- Nem lehet kétszer egy műhöz rendelni a műfajt
 );
 
 CREATE TABLE ART_TRANSLATIONS(
@@ -61,7 +64,7 @@ CREATE TABLE ART_TRANSLATIONS(
         FOREIGN KEY (languageID)
         REFERENCES LANGUAGES(id),
 
-    UNIQUE (art, languageID)
+    UNIQUE (art, languageID) -- egy műhöz egy fordítás egyszer köthető
 );
 
 CREATE TABLE CHAPTERS(
@@ -72,7 +75,8 @@ CREATE TABLE CHAPTERS(
 
     CONSTRAINT fk_chapter_translation
         FOREIGN KEY (translation)
-        REFERENCES ART_TRANSLATIONS(id)
+        REFERENCES ART_TRANSLATIONS(id),
+    UNIQUE (translation, serialNumber) -- egy fordításban nem lehet kétszer ugyanaz a fejezet
 );
 
 CREATE TABLE PAGE(

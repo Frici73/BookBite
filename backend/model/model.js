@@ -8,6 +8,7 @@ const bookbiteDB = sql.createPool({
 })
 
 module.exports = {
+    /*
     titleSearch: async(title, type) => {
         if (type === "comic") {
             const [anything] = await bookbiteDB.query('SELECT u.userName AS "artist", c.title AS "title", c.audience AS "audience" FROM users AS u, comic as c WHERE (c.title LIKE CONCAT("%", ?, "%") AND u.id = c.creator);', [title])
@@ -39,5 +40,5 @@ module.exports = {
             }
             return anything
         }
-    }
+    }*/
 }
